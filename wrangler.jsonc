@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ghlore",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // Uncomment once ghlore.com is on Cloudflare (see docs/deploy.md).
+  // "routes": [{ "pattern": "ghlore.com", "custom_domain": true }],
+
+  "vars": {
+    "APP_ORIGIN": "http://localhost:5173",
+    "GITHUB_APP_SLUG": "",
+    "GITHUB_CLIENT_ID": ""
+  },
+  // Secrets (never here): GITHUB_CLIENT_SECRET, GITHUB_PUBLIC_TOKEN, SESSION_SECRET.
+  // Production: `wrangler secret put NAME`. Local: .dev.vars (gitignored).
+
+  "assets": { "directory": "./public", "not_found_handling": "none" },
+
+  // Sessions (sealed). Create with `wrangler kv namespace create SESSIONS` and paste the id.
+  "kv_namespaces": [{ "binding": "SESSIONS", "id": "00000000000000000000000000000000" }],
+
+  // Per-IP request limit for every Worker route.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
+
+  "env": {
+    "production": {
+      "vars": {
+        "APP_ORIGIN": "https://ghlore.com",
+        "GITHUB_APP_SLUG": "",
+        "GITHUB_CLIENT_ID": ""
+      },
+      "kv_namespaces": [{ "binding": "SESSIONS", "id": "00000000000000000000000000000000" }],
+      "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }]
+    }
+  }
+}

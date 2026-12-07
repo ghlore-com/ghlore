@@ -1,0 +1,15 @@
+# Copy to .dev.vars (gitignored) for `npm run dev`. Never commit real values.
+# All three are optional locally: without them the homepage, spec and CLI still work.
+
+# Fine-grained GitHub token with access to PUBLIC repositories only (read-only). Lets anonymous
+# visitors view public lore. Must NOT be able to see any private repo.
+GITHUB_PUBLIC_TOKEN=
+
+# From the GitHub App's settings page (a dev app with callback http://localhost:5173/-/auth/callback).
+# The client ID and slug are not secret; they override the empty vars in wrangler.jsonc.
+GITHUB_CLIENT_ID=
+GITHUB_APP_SLUG=
+GITHUB_CLIENT_SECRET=
+
+# 32+ random characters: openssl rand -base64 48
+SESSION_SECRET=
